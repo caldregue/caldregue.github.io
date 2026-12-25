@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品精品码_精品码生成与识别_商品一物一码防伪溯源</title>
+<meta name="description" content="产品精品码专注商品一物一码，提供精品码生成、赋码喷印、防伪溯源与扫码营销服务，助力品牌提升产品品质与渠道管理。">
+<meta name="keywords" content="产品精品码,精品码生成,一物一码,商品防伪溯源,赋码喷印">
+<link rel="canonical" href="https://www.jingpincode.example/">
+<meta property="og:title" content="产品精品码_精品码生成与识别_商品一物一码防伪溯源">
+<meta property="og:description" content="产品精品码专注商品一物一码，提供精品码生成、赋码喷印、防伪溯源与扫码营销服务。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6f5c;
+  --brand-dark:#14503f;
+  --brand-light:#e6f2ee;
+  --accent:#e08a2e;
+  --ink:#1b2320;
+  --ink-soft:#4a5a54;
+  --line:#d6e2dc;
+  --bg:#f6faf8;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(20,80,63,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,Segoe UI,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+p{margin:0 0 1em;}
+
+.container{width:min(1180px,92vw);margin-inline:auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.2rem;letter-spacing:.02em;color:var(--brand-dark);}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),#3aa07f);
+  display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:900;
+}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .7rem;color:var(--brand-dark);font-weight:600;
+}
+.nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0;flex-wrap:wrap;}
+.nav a{
+  position:relative;padding:.25rem 0;color:var(--ink-soft);font-weight:600;font-size:.95rem;
+}
+.nav a::after{
+  content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;
+  background:var(--accent);transition:width .25s ease;
+}
+.nav a:hover,.nav a:focus-visible{color:var(--brand-dark);}
+.nav a:hover::after,.nav a:focus-visible::after{width:100%;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1100px 480px at 78% -10%,#cfe9df 0%,transparent 60%),
+             linear-gradient(160deg,#f2fbf7 0%,#e8f4ef 55%,#f7fbf9 100%);
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.2rem,5vw,3.8rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:700;
+  color:var(--brand-dark);background:var(--white);border:1px solid var(--line);
+  padding:.32rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);}
+.hero h1{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:900;letter-spacing:-.01em;}
+.hero h1 span{color:var(--brand);}
+.hero .lead{color:var(--ink-soft);font-size:clamp(.98rem,1.4vw,1.08rem);max-width:52ch;}
+.cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.75rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,111,92,.28);}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-dark);transform:translateY(-2px);}
+.btn-ghost{background:var(--white);border-color:var(--line);color:var(--brand-dark);}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--brand);transform:translateY(-2px);}
+.stat-row{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap;}
+.stat strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2;}
+.stat span{font-size:.86rem;color:var(--ink-soft);}
+.hero-art{
+  background:var(--white);border:1px solid var(--line);border-radius:20px;
+  padding:1.1rem;box-shadow:var(--shadow);position:relative;
+}
+.hero-art img{border-radius:12px;}
+.code-badge{
+  position:absolute;bottom:1.4rem;left:1.4rem;background:rgba(255,255,255,.95);
+  border:1px solid var(--line);border-radius:12px;padding:.6rem .85rem;
+  font-weight:700;color:var(--brand-dark);font-size:.85rem;box-shadow:0 6px 16px rgba(20,80,63,.12);
+}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0;}
+.section-head{max-width:62ch;margin-bottom:2rem;}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:900;}
+.section-head p{color:var(--ink-soft);margin-bottom:0;}
+.kicker{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-5px);border-color:#9fd0c0;box-shadow:var(--shadow);
+}
+.card h3{font-size:1.08rem;color:var(--brand-dark);margin-bottom:.5rem;}
+.card p{color:var(--ink-soft);font-size:.94rem;margin-bottom:0;}
+.icon-pill{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-dark);font-size:1.15rem;margin-bottom:.8rem;
+}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem;}
+.chip{
+  padding:.42rem 1rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--white);color:var(--ink-soft);font-size:.88rem;font-weight:600;
+  transition:all .2s ease;
+}
+.chip:hover,.chip:focus-visible{border-color:var(--brand);color:var(--brand-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.filter-note{font-size:.88rem;color:var(--ink-soft);margin-bottom:1rem;}
+.case-img{border-radius:12px;overflow:hidden;margin-bottom:1rem;background:var(--brand-light);}
+.case-tag{display:inline-block;font-size:.76rem;font-weight:700;color:var(--brand-dark);
+  background:var(--brand-light);padding:.18rem .6rem;border-radius:999px;margin-bottom:.6rem;}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:step;}
+.step{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;position:relative;transition:transform .22s ease,box-shadow .22s ease;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.5rem;font-weight:900;color:#bfe0d2;display:block;margin-bottom:.35rem;
+}
+.step h3{font-size:1rem;color:var(--brand-dark);margin-bottom:.4rem;}
+.step p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+
+/* why / split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+.split img{border-radius:18px;box-shadow:var(--shadow);}
+.check-list{list-style:none;padding:0;margin:1rem 0 0;}
+.check-list li{
+  position:relative;padding-left:1.7rem;margin-bottom:.7rem;color:var(--ink-soft);font-size:.95rem;
+}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:900;
+}
+
+/* likes / actions */
+.action-bar{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;}
+.action-btn{
+  display:inline-flex;align-items:center;gap:.45rem;background:var(--white);
+  border:1px solid var(--line);border-radius:999px;padding:.5rem 1.1rem;
+  font-size:.9rem;font-weight:600;color:var(--ink-soft);transition:all .2s ease;
+}
+.action-btn:hover,.action-btn:focus-visible{border-color:var(--brand);color:var(--brand-dark);}
+.action-btn.liked{background:#fdeaea;border-color:#e98c8c;color:#b23b3b;}
+.action-btn.saved{background:var(--brand-light);border-color:#9fd0c0;color:var(--brand-dark);}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;}
+.faq{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq summary{
+  list-style:none;cursor:pointer;padding:1rem 1.2rem;font-weight:700;color:var(--brand-dark);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"＋";color:var(--accent);font-weight:900;transition:transform .2s ease;}
+.faq[open] summary::after{content:"－";}
+.faq .faq-body{padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.95rem;}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,4vw,3rem);
+  display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between;
+}
+.cta-band h2{font-size:clamp(1.3rem,2.6vw,1.9rem);margin-bottom:.4rem;}
+.cta-band p{margin:0;color:#d7ebe3;max-width:56ch;}
+.cta-band .btn-ghost{background:#fff;border-color:#fff;color:var(--brand-dark);}
+
+/* footer */
+.site-footer{background:#12211c;color:#c8dcd4;padding:2.6rem 0 1.6rem;margin-top:2rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.8rem;}
+.site-footer a{color:#c8dcd4;font-size:.9rem;display:block;margin-bottom:.5rem;transition:color .2s;}
+.site-footer a:hover,.site-footer a:focus-visible{color:#fff;}
+.site-footer p{font-size:.9rem;color:#9fb8ae;}
+.footer-bottom{border-top:1px solid #24382f;margin-top:2rem;padding-top:1.2rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.84rem;color:#8fa99f;}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:var(--ink);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;opacity:0;transition:all .3s ease;z-index:80;
+}
+.toast.show{transform:translate(-50%,0);opacity:1;}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;font-weight:900;
+  box-shadow:0 8px 20px rgba(31,111,92,.35);opacity:0;pointer-events:none;
+  transition:opacity .3s ease,transform .3s ease;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .process{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(20,80,63,.10);
+    display:none;padding:.9rem 4vw 1.2rem;
+  }
+  .nav.open{display:block;}
+  .nav ul{flex-direction:column;gap:.2rem;}
+  .nav a{display:block;padding:.6rem 0;border-bottom:1px solid var(--line);}
+  .hero-grid,.split{grid-template-columns:1fr;}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .process{grid-template-columns:1fr;}
+  .stat-row{gap:1.1rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .cta-band{flex-direction:column;align-items:flex-start;}
+}
+@media (max-width:480px){
+  .header-inner{padding:.7rem 0;}
+  .hero{padding-top:1.8rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top"><span class="mark">精</span>产品精品码</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">菜单 ☰</button>
+    <nav class="nav" id="navMenu" aria-label="主导航">
+      <ul>
+        <li><a href="#value">精品码价值</a></li>
+        <li><a href="#cases">应用场景</a></li>
+        <li><a href="#process">赋码流程</a></li>
+        <li><a href="#system">体系解析</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系合作</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>一物一码 · 品牌级商品身份方案</span>
+        <h1 id="hero-title">产品<span>精品码</span>：让每一件商品都拥有可验证的身份</h1>
+        <p class="lead">产品精品码以“一物一码”为核心，覆盖精品码生成、赋码喷印、防伪核验、渠道溯源与扫码营销全链路，帮助品牌把品质承诺落在每一次扫码上。无论是食品、美妆、酒饮还是消费电子，一枚精品码都能成为品牌与用户之间最清晰的信任凭证。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">获取精品码方案</a>
+          <a class="btn btn-ghost" href="#cases">查看应用场景</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><strong>1 物 1 码</strong><span>唯一身份，重复扫码可追溯</span></div>
+          <div class="stat"><strong>12 位</strong><span>精品码码段安全可控</span></div>
+          <div class="stat"><strong>6 类</strong><span>核心场景覆盖行业</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=70" alt="产品精品码赋码生产线上的商品包装与喷印设备" loading="eager" width="900" height="620">
+        <div class="code-badge">精品码 · 一物一码</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value -->
+  <section id="value" aria-labelledby="value-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Why Jingpin Code</div>
+        <h2 id="value-title">产品精品码凭什么成为品质放大器</h2>
+        <p>精品码不是简单的数字标签，而是一套围绕商品身份展开的管理能力。它把包装上的一个码，变成防伪、溯源、渠道、营销四个维度的共同入口。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-pill">🛡</div>
+          <h3>防伪更彻底</h3>
+          <p>产品精品码采用加密算法生成码段，每枚码唯一且不可预测。消费者扫码即可核验真伪并查看首次激活时间，重复扫码自动提示风险，让假冒产品无处落地。</p>
+        </article>
+        <article class="card">
+          <div class="icon-pill">🧭</div>
+          <h3>溯源更清晰</h3>
+          <p>从原料批次、生产工位到仓储物流，精品码把关键节点串成完整链路。渠道窜货、异常流向可被及时发现，品牌对商品去向的掌握从模糊变为可查。</p>
+        </article>
+        <article class="card">
+          <div class="icon-pill">📈</div>
+          <h3>营销更精准</h3>
+          <p>精品码天然是扫码入口。品牌可基于扫码行为发放权益、积累用户资产、开展复购激励，让包装成为持续运营的第一触点，而非一次性的印刷品。</p>
+        </article>
+        <article class="card">
+          <div class="icon-pill">⚙</div>
+          <h3>赋码更稳定</h3>
+          <p>支持在线喷印、贴标、激光雕刻等多种赋码方式，适配高速流水线。精品码在弯曲包装、深色瓶身与低温环境下仍保持高识别率，减少误扫与返工。</p>
+        </article>
+        <article class="card">
+          <div class="icon-pill">🔍</div>
+          <h3>核验更友好</h3>
+          <p>消费者无需下载应用，微信、支付宝或浏览器均可完成扫码核验。核验结果页面结构清晰，包含商品名称、生产信息与真伪结论，降低判断成本。</p>
+        </article>
+        <article class="card">
+          <div class="icon-pill">📊</div>
+          <h3>数据更可读</h3>
+          <p>后台提供扫码量、地域分布、首扫率与异常码预警看板。品牌可据此评估渠道健康度，为投放、铺货与售后决策提供可复用的数据依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cases with filter -->
+  <section id="cases" aria-labelledby="cases-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Scenarios</div>
+        <h2 id="cases-title">产品精品码的应用场景</h2>
+        <p>不同品类的包装形态与渠道结构差异明显，产品精品码按行业特性配置码型、载体与核验逻辑，下面按场景展开。</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="场景筛选">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部场景</button>
+        <button class="chip" data-filter="food" role="tab" aria-selected="false">食品生鲜</button>
+        <button class="chip" data-filter="beauty" role="tab" aria-selected="false">美妆个护</button>
+        <button class="chip" data-filter="wine" role="tab" aria-selected="false">酒饮茶礼</button>
+        <button class="chip" data-filter="digital" role="tab" aria-selected="false">消费电子</button>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">当前显示 4 个场景，点击标签可筛选用途。</p>
+
+      <div class="grid-2" id="caseGrid">
+        <article class="card case" data-cat="food">
+          <div class="case-img"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=70" alt="食品生鲜包装上的产品精品码贴标与溯源信息" loading="lazy" width="800" height="520"></div>
+          <span class="case-tag">食品生鲜</span>
+          <h3>生鲜与预制菜品质溯源</h3>
+          <p>在冷链包装外贴上产品精品码，消费者扫码即可查看产地、批次与冷链记录。品牌端可识别窜货区域，并针对首扫用户推送烹饪建议与复购券，让品质信息直接转化为服务体验。</p>
+        </article>
+        <article class="card case" data-cat="beauty">
+          <div class="case-img"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=70" alt="美妆个护瓶身上的产品精品码防伪标签" loading="lazy" width="800" height="520"></div>
+          <span class="case-tag">美妆个护</span>
+          <h3>美妆正品核验与会员沉淀</h3>
+          <p>小瓶身空间有限，产品精品码采用微型码与隐形油墨结合的方式，兼顾美观与安全。扫码核验真伪后自动引导入会，把线下专柜与线上旗舰店的用户统一沉淀到品牌会员体系。</p>
+        </article>
+        <article class="card case" data-cat="wine">
+          <div class="case-img"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=70" alt="酒饮茶礼盒上的产品精品码与封口标识" loading="lazy" width="800" height="520"></div>
+          <span class="case-tag">酒饮茶礼</span>
+          <h3>酒饮礼盒防伪与开瓶记录</h3>
+          <p>产品精品码与封口标识联动，开瓶即激活，二次扫码提示已被使用。礼盒渠道价格敏感，精品码帮助品牌掌握真实动销，减少低价串货对价格的冲击。</p>
+        </article>
+        <article class="card case" data-cat="digital">
+          <div class="case-img"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=70" alt="消费电子产品包装上的产品精品码序列号标签" loading="lazy" width="800" height="520"></div>
+          <span class="case-tag">消费电子</span>
+          <h3>消费电子保修与配件管理</h3>
+          <p>产品精品码写入序列信息，扫码即完成保修登记。售后端可核验配件来源，避免翻新件混入。品牌也可根据扫码数据判断区域售后压力，提前部署服务网点。</p>
+        </article>
+      </div>
+
+      <div class="action-bar" aria-label="页面互动">
+        <button class="action-btn" id="likeBtn" aria-pressed="false">👍 <span id="likeCount">128</span> 人觉得有用</button>
+        <button class="action-btn" id="saveBtn" aria-pressed="false">🔖 <span id="saveText">收藏本页</span></button>
+        <button class="action-btn" id="copyBtn">🔗 复制链接</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">Workflow</div>
+        <h2 id="process-title">产品精品码从设计到上线的四步流程</h2>
+        <p>精品码落地要与生产线节奏匹配。我们按“定规则、做码段、配设备、接数据”的顺序推进，尽量不影响正常产能。</p>
+      </div>
+      <div class="process">
+        <div class="step">
+          <h3>需求与码型设计</h3>
+          <p>明确防伪强度、核验入口与营销目标，确定产品精品码的码段长度、载体形式与视觉规范，形成可与包装设计同步的落地文档。</p>
+        </div>
+        <div class="step">
+          <h3>安全码段生成</h3>
+          <p>基于加密算法批量生成唯一码段，支持批次隔离与作废机制。码段在脱敏环境下流转，确保生成、下发与使用三环节可审计。</p>
+        </div>
+        <div class="step">
+          <h3>赋码与产线联调</h3>
+          <p>根据包装材质选择喷印、贴标或激光方案，完成喷码机、读码器与产线控制系统的联调，抽样验证识读率与附着效果。</p>
+        </div>
+        <div class="step">
+          <h3>核验上线与持续运营</h3>
+          <p>部署扫码核验页面与后台看板，打通首扫、异常与流向数据。上线后按月复盘，持续优化码面布局与权益投放策略。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System -->
+  <section id="system" aria-labelledby="system-title">
+    <div class="container split">
+      <div>
+        <div class="kicker">System</div>
+        <h2 id="system-title">产品精品码体系的三层结构</h2>
+        <p>一枚精品码背后是三层能力的支撑：码库层负责唯一与安全，设备层负责稳定赋码，数据层负责闭环洞察。三者协同，才让“扫码”真正产生价值。</p>
+        <ul class="check-list">
+          <li><strong>码库层：</strong>加密生成、批量发放、批次隔离、作废与召回，保证每枚精品码状态清晰。</li>
+          <li><strong>设备层：</strong>兼容在线喷印与离线贴标，适配高低温与曲面包装，识读率经过现场抽检验证。</li>
+          <li><strong>数据层：</strong>记录首扫时间、扫码地域与频次，输出窜货预警与渠道健康度报表。</li>
+          <li><strong>应用层：</strong>核验页、会员入口与营销权益统一配置，品牌可独立控制各入口的展示内容。</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&q=70" alt="产品精品码体系中码库、赋码设备与数据看板的协同示意" loading="lazy" width="900" height="640">
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">FAQ</div>
+        <h2 id="faq-title">关于产品精品码的常见问题</h2>
+        <p>以下是品牌方在评估产品精品码时最常提出的疑问，供快速判断适配度。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>已有条码或二维码，为什么还要做产品精品码？</summary>
+          <div class="faq-body">普通条码通常标识的是“品类”，同一款商品共用同一码值；而产品精品码标识的是“单品”，每件商品唯一。只有唯一码值，才能支撑防伪核验、首扫判断与流向追踪，也才能让扫码营销具备可区分的对象。</div>
+        </details>
+        <details class="faq">
+          <summary>精品码会不会影响正常生产速度？</summary>
+          <div class="faq-body">赋码模块可并联到现有流水线上，喷印速度与产线节拍匹配。实施前会先用样品做识读抽检，确认附着效果与读码率后再整线切换，避免批量返工。</div>
+        </details>
+        <details class="faq">
+          <summary>深色瓶身或曲面包装能稳定识读吗？</summary>
+          <div class="faq-body">可以。产品精品码支持反差增强、局部编码与贴标切换等方案。对于曲面和深色材质，会先评估材质反射特性，再选择喷印墨色或标签材质，确保消费者日常扫码一次成功。</div>
+        </details>
+        <details class="faq">
+          <summary>扫码数据归谁所有，如何保障安全？</summary>
+          <div class="faq-body">数据由品牌方主导使用，码库生成与下发在隔离环境完成，支持账号分级与操作审计。核验页面可根据品牌要求自定义字段，敏感信息不对外展示。</div>
+        </details>
+        <details class="faq">
+          <summary>上线周期大概多久？</summary>
+          <div class="faq-body">从需求确认到小批量试产，常规项目按周推进；若涉及包装改版或产线改造，会同步排期。建议先选取一个单品做示范批次，验证后再逐步扩量。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="contact-title">让产品精品码成为品牌的品质名片</h2>
+          <p>告诉我们您的品类、包装形态与月产量，我们会给出码型建议、赋码方式与核验页面的初步方案。</p>
+        </div>
+        <a class="btn btn-ghost" href="#top">预约精品码顾问</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>产品精品码</h3>
+        <p>专注商品一物一码，提供精品码生成、赋码喷印、防伪溯源与扫码营销的一站式服务，让每一件商品的品质承诺都可被验证。</p>
+      </div>
+      <div>
+        <h3>解决方案</h3>
+        <a href="#cases">食品生鲜溯源</a>
+        <a href="#cases">美妆防伪核验</a>
+        <a href="#cases">酒饮礼盒管理</a>
+        <a href="#cases">电子保修登记</a>
+      </div>
+      <div>
+        <h3>服务能力</h3>
+        <a href="#process">码段生成</a>
+        <a href="#process">产线赋码</a>
+        <a href="#system">数据看板</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <a href="#contact">方案咨询</a>
+        <a href="#contact">试产申请</a>
+        <a href="mailto:hello@jingpincode.example">hello@jingpincode.example</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 产品精品码 · 商品一物一码服务</span>
+      <span>精品码生成 · 防伪溯源 · 扫码营销</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "产品精品码",
+  "url": "https://www.jingpincode.example/",
+  "description": "产品精品码专注商品一物一码，提供精品码生成、赋码喷印、防伪溯源与扫码营销服务。",
+  "areaServed": "CN",
+  "knowsAbout": ["产品精品码", "精品码生成", "一物一码", "商品防伪溯源", "赋码喷印"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "产品精品码",
+  "url": "https://www.jingpincode.example/",
+  "inLanguage": "zh-CN"
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', function(){
+    var open = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navMenu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navMenu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 场景筛选
+  var chips = document.querySelectorAll('.chip');
+  var cases = document.querySelectorAll('.case');
+  var note = document.getElementById('filterNote');
+  var names = {all:'全部场景', food:'食品生鲜', beauty:'美妆个护', wine:'酒饮茶礼', digital:'消费电子'};
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      var f = chip.dataset.filter;
+      var shown = 0;
+      cases.forEach(function(c){
+        var match = (f === 'all' || c.dataset.cat === f);
+        c.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      note.textContent = '当前显示 ' + shown + ' 个场景' + (f === 'all' ? '' : '（' + names[f] + '）') + '。';
+    });
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 点赞
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  likeBtn.addEventListener('click', function(){
+    var liked = likeBtn.classList.toggle('liked');
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    showToast(liked ? '感谢点赞，已记录' : '已取消点赞');
+  });
+
+  // 收藏
+  var saveBtn = document.getElementById('saveBtn');
+  var saveText = document.getElementById('saveText');
+  saveBtn.addEventListener('click', function(){
+    var saved = saveBtn.classList.toggle('saved');
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveText.textContent = saved ? '已收藏' : '收藏本页';
+    showToast(saved ? '已收藏，可在浏览器书签中查看' : '已取消收藏');
+  });
+
+  // 复制链接
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制'); }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('链接已复制'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
